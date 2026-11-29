@@ -2,6 +2,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { z } from "zod";
 import { storage } from "./storage";
+import { averageHappiness, excerptAround, parseSearchTerms } from "./journal-search";
 import type { Request, Response } from "express";
 
 function todayDate(): string {
@@ -232,14 +233,26 @@ function registerReadTools(server: McpServer, userId: string): void {
   );
 
   // ── Tool: search_entries ──────────────────────────────────────────────────
+  // Returns short excerpts, not whole entries, so a narrow question doesn't send
+  // every matching entry in full to the model. Full text comes from get_entry.
   server.tool(
     "search_entries",
-    "Search journal entries by keyword (case-insensitive full-text search on entry content). Returns matching entries newest first.",
+    "Search journal entries by keyword (case-insensitive). Pass several comma-separated keywords to match any of them, and include similar words yourself (e.g. \"exercise, workout, gym, run\"). Optionally limit to a date range. Returns newest first: each match's date, happiness score and a short excerpt around the match, plus the average happiness of the matches. Use get_entry for an entry's full text.",
     {
       query: z
         .string()
         .min(1)
-        .describe("Keyword or phrase to search for in entry content"),
+        .describe("Keyword or phrase, or several separated by commas (matches any)"),
+      start_date: z
+        .string()
+        .regex(/^\d{4}-\d{2}-\d{2}$/)
+        .optional()
+        .describe("Only entries on or after this date (YYYY-MM-DD)"),
+      end_date: z
+        .string()
+        .regex(/^\d{4}-\d{2}-\d{2}$/)
+        .optional()
+        .describe("Only entries on or before this date (YYYY-MM-DD)"),
       limit: z
         .number()
         .int()
@@ -249,8 +262,14 @@ function registerReadTools(server: McpServer, userId: string): void {
         .describe("Maximum number of results to return (default 10)"),
     },
     { title: "Search journal entries", readOnlyHint: true, openWorldHint: false },
-    async ({ query, limit }) => {
-      const results = await storage.searchJournalEntries(userId, query, limit);
+    async ({ query, start_date, end_date, limit }) => {
+      const terms = parseSearchTerms(query);
+      if (terms.length === 0) {
+        return {
+          content: [{ type: "text" as const, text: "Give at least one keyword to search for." }],
+        };
+      }
+      const results = await storage.searchJournalEntries(userId, terms, limit, start_date, end_date);
       if (results.length === 0) {
         return {
           content: [
@@ -259,13 +278,13 @@ function registerReadTools(server: McpServer, userId: string): void {
         };
       }
       const text = results
-        .map((e) => `[${e.date}] Happiness: ${e.happinessScore}/10\n${e.content}`)
+        .map((e) => `[${e.date}] Happiness: ${e.happinessScore}/10\n${excerptAround(e.content, terms)}`)
         .join("\n\n---\n\n");
       return {
         content: [
           {
             type: "text" as const,
-            text: `Found ${results.length} entr${results.length === 1 ? "y" : "ies"} matching "${query}":\n\n${text}`,
+            text: `Found ${results.length} entr${results.length === 1 ? "y" : "ies"} matching "${query}" (average happiness ${averageHappiness(results)}/10). Excerpts only; use get_entry for full text.\n\n${text}`,
           },
         ],
       };

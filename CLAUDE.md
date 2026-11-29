@@ -31,6 +31,7 @@ Read `DESIGN.md` before any UI change. It explains the tokens in `client/src/ind
 | Install | `npm install` |
 | Dev server (port 5000) | `npm run dev` |
 | Typecheck | `npm run check` |
+| Tests | `npm test` |
 | Build | `npm run build` |
 | Push DB schema | `npm run db:push` |
 
@@ -40,7 +41,7 @@ Read `DESIGN.md` before any UI change. It explains the tokens in `client/src/ind
 - `shared/` Drizzle schema and shared types
 
 ## Rules
-- **Tests:** there's no test runner yet. When adding or changing logic, add Vitest and write tests for it. A feature isn't done until its tests pass and `npm run check` is clean.
+- **Tests:** Vitest, with tests next to the code as `*.test.ts` (`npm test`). When adding or changing logic, write tests for it. A feature isn't done until its tests pass and `npm run check` is clean.
 - **User scoping:** every query in `storage.ts` filters by the signed-in user's ID. Never add a query that doesn't.
 - **Encryption:** entries and reports are encrypted with `JOURNAL_ENCRYPTION_KEY`. Never log decrypted text or change how the key is used without asking.
 - **Prompts:** keep journal text wrapped in delimiter tags and parse model output as JSON.
