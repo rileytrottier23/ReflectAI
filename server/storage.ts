@@ -10,6 +10,7 @@ import {
   type SavedReport,
 } from "@shared/schema";
 import { db } from "./db";
+import { matchesAnyTerm } from "./journal-search";
 import { eq, and, desc, sql, gte, lte } from "drizzle-orm";
 import {
   decryptField,
@@ -50,7 +51,7 @@ export interface IStorage {
   deleteJournalEntry(userId: string, date: string): Promise<void>;
   getUserJournalEntriesByMonth(userId: string, year: number, month: number): Promise<JournalEntry[]>;
   getUserJournalEntriesByYear(userId: string, year: number): Promise<JournalEntry[]>;
-  searchJournalEntries(userId: string, query: string, limit: number): Promise<JournalEntry[]>;
+  searchJournalEntries(userId: string, terms: string[], limit: number, startDate?: string, endDate?: string): Promise<JournalEntry[]>;
   getJournalEntriesInRange(userId: string, startDate: string, endDate: string): Promise<JournalEntry[]>;
   // Saved report operations
   saveReport(userId: string, type: 'monthly' | 'annual', month: number | null, year: number, recommendations: string[], score: number, detailedAnalysis: string): Promise<SavedReport>;
@@ -166,11 +167,12 @@ export class DatabaseStorage implements IStorage {
 
   // Entry text is encrypted, so the database can't search it. Entries are
   // decrypted and filtered here instead; fine for a personal journal's size.
-  async searchJournalEntries(userId: string, query: string, limit: number): Promise<JournalEntry[]> {
-    const needle = query.toLocaleLowerCase();
-    const entries = await this.getUserJournalEntries(userId);
+  async searchJournalEntries(userId: string, terms: string[], limit: number, startDate?: string, endDate?: string): Promise<JournalEntry[]> {
+    const entries = startDate || endDate
+      ? await this.getJournalEntriesInRange(userId, startDate ?? "0000-01-01", endDate ?? "9999-12-31")
+      : await this.getUserJournalEntries(userId);
     return entries
-      .filter((e) => e.content.toLocaleLowerCase().includes(needle))
+      .filter((e) => matchesAnyTerm(e.content, terms))
       .slice(0, limit);
   }
 
