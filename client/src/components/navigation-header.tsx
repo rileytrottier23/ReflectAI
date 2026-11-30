@@ -38,7 +38,7 @@ export default function NavigationHeader({ currentTab }: NavigationHeaderProps) 
   return (
     <>
       {/* Desktop Header */}
-      <header className="bg-sage-800 shadow-sm sticky top-0 z-50">
+      <header className="bg-sage-800 shadow-xs sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
@@ -81,7 +81,7 @@ export default function NavigationHeader({ currentTab }: NavigationHeaderProps) 
                             isMonthly ? "bg-sage-50 text-sage-800 font-medium" : "text-gray-700 hover:bg-beige-50"
                           }`}
                         >
-                          <Calendar className="w-4 h-4 text-sage-600 flex-shrink-0" />
+                          <Calendar className="w-4 h-4 text-sage-600 shrink-0" />
                           Monthly
                         </button>
                       </Link>
@@ -91,7 +91,7 @@ export default function NavigationHeader({ currentTab }: NavigationHeaderProps) 
                             isAnnual ? "bg-sage-50 text-sage-800 font-medium" : "text-gray-700 hover:bg-beige-50"
                           }`}
                         >
-                          <CalendarDays className="w-4 h-4 text-sage-600 flex-shrink-0" />
+                          <CalendarDays className="w-4 h-4 text-sage-600 shrink-0" />
                           Annual
                         </button>
                       </Link>

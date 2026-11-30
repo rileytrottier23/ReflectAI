@@ -87,7 +87,7 @@ export default function CalendarWidget({ selectedDate, onDateSelect }: CalendarW
   const weekDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
   return (
-    <Card className="border-beige-300 bg-white shadow-sm">
+    <Card className="border-beige-300 bg-white shadow-xs">
       <CardHeader>
         <div className="flex items-center justify-between">
           <CardTitle className="text-lg font-display font-semibold text-black">
