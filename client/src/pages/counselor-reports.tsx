@@ -61,14 +61,14 @@ function SavedReportCard({ saved }: { saved: SavedReport }) {
   const generatedOn = new Date(saved.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
   return (
-    <Card className="border-beige-300 bg-white shadow-sm">
+    <Card className="border-beige-300 bg-white shadow-xs">
       <CardContent className="p-4">
         <button
           className="w-full flex items-center justify-between text-left gap-3"
           onClick={() => setExpanded((e) => !e)}
         >
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-sage-100 rounded-full flex items-center justify-center flex-shrink-0">
+            <div className="w-9 h-9 bg-sage-100 rounded-full flex items-center justify-center shrink-0">
               <span className="text-sm font-semibold text-sage-800">{saved.score}</span>
             </div>
             <div>
@@ -78,7 +78,7 @@ function SavedReportCard({ saved }: { saved: SavedReport }) {
               </p>
             </div>
           </div>
-          {expanded ? <ChevronUp className="w-4 h-4 text-gray-400 flex-shrink-0" /> : <ChevronDown className="w-4 h-4 text-gray-400 flex-shrink-0" />}
+          {expanded ? <ChevronUp className="w-4 h-4 text-gray-400 shrink-0" /> : <ChevronDown className="w-4 h-4 text-gray-400 shrink-0" />}
         </button>
 
         {expanded && (
@@ -92,7 +92,7 @@ function SavedReportCard({ saved }: { saved: SavedReport }) {
               <div className="space-y-2">
                 {saved.recommendations.map((rec, i) => (
                   <div key={i} className="flex items-start gap-2 p-2 bg-beige-50 rounded-lg">
-                    <div className="w-5 h-5 bg-sage-800 text-white rounded-full flex items-center justify-center text-xs flex-shrink-0 mt-0.5">{i + 1}</div>
+                    <div className="w-5 h-5 bg-sage-800 text-white rounded-full flex items-center justify-center text-xs shrink-0 mt-0.5">{i + 1}</div>
                     <p className="text-sm text-gray-800">{rec}</p>
                   </div>
                 ))}
@@ -240,12 +240,12 @@ export default function CounselorReports() {
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-1 mb-8 bg-white border border-beige-300 rounded-lg p-1 w-fit shadow-sm">
+        <div className="flex gap-1 mb-8 bg-white border border-beige-300 rounded-lg p-1 w-fit shadow-xs">
           <button
             onClick={() => setActiveTab("generate")}
             className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors duration-150 ${
               activeTab === "generate"
-                ? "bg-sage-800 text-white shadow-sm"
+                ? "bg-sage-800 text-white shadow-xs"
                 : "text-gray-600 hover:text-gray-900 hover:bg-beige-50"
             }`}
           >
@@ -256,7 +256,7 @@ export default function CounselorReports() {
             onClick={() => setActiveTab("history")}
             className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors duration-150 ${
               activeTab === "history"
-                ? "bg-sage-800 text-white shadow-sm"
+                ? "bg-sage-800 text-white shadow-xs"
                 : "text-gray-600 hover:text-gray-900 hover:bg-beige-50"
             }`}
           >
@@ -273,7 +273,7 @@ export default function CounselorReports() {
         {/* Generate Tab */}
         {activeTab === "generate" && (
           <>
-            <Card className="border-beige-300 bg-white shadow-sm mb-8">
+            <Card className="border-beige-300 bg-white shadow-xs mb-8">
               <CardHeader>
                 <CardTitle className="font-display text-black flex items-center gap-2">
                   <Brain className="h-5 w-5 text-sage-600" />
@@ -315,7 +315,7 @@ export default function CounselorReports() {
                 </div>
 
                 <div className="mb-4 p-3 bg-beige-50 rounded-lg text-sm text-gray-700 space-y-1">
-                  <span>Entries for {new Date(selectedYear, selectedMonth - 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}: <span className="font-medium">{selectedMonthEntries.length}</span></span>
+                  <span className="block">Entries for {new Date(selectedYear, selectedMonth - 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}: <span className="font-medium">{selectedMonthEntries.length}</span></span>
                   <div className="text-xs">
                     {selectedMonthEntries.length < 7 && (
                       <p className="text-amber-600">Need {7 - selectedMonthEntries.length} more entries to generate report</p>
@@ -354,7 +354,7 @@ export default function CounselorReports() {
             {/* Newly generated report */}
             {report && (
               <div className="space-y-8">
-                <Card className="border-beige-300 bg-white shadow-sm">
+                <Card className="border-beige-300 bg-white shadow-xs">
                   <CardHeader>
                     <CardTitle className="font-display text-black flex items-center gap-2">
                       <Brain className="h-5 w-5 text-sage-600" />
@@ -366,7 +366,7 @@ export default function CounselorReports() {
                   </CardContent>
                 </Card>
 
-                <Card className="border-beige-300 bg-white shadow-sm">
+                <Card className="border-beige-300 bg-white shadow-xs">
                   <CardHeader>
                     <CardTitle className="font-display text-black flex items-center gap-2">
                       <Target className="h-5 w-5 text-sage-600" />
@@ -377,7 +377,7 @@ export default function CounselorReports() {
                     <div className="space-y-3">
                       {report.recommendations.map((recommendation, index) => (
                         <div key={index} className="flex items-start gap-3 p-3 bg-beige-50 rounded-lg">
-                          <div className="w-6 h-6 bg-sage-800 text-white rounded-full flex items-center justify-center text-xs font-medium flex-shrink-0 mt-0.5">
+                          <div className="w-6 h-6 bg-sage-800 text-white rounded-full flex items-center justify-center text-xs font-medium shrink-0 mt-0.5">
                             {index + 1}
                           </div>
                           <p className="text-sm text-gray-800">{recommendation}</p>
@@ -391,7 +391,7 @@ export default function CounselorReports() {
 
             {/* Quick Stats */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
-              <Card className="border-beige-300 bg-white shadow-sm">
+              <Card className="border-beige-300 bg-white shadow-xs">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
@@ -403,7 +403,7 @@ export default function CounselorReports() {
                 </CardContent>
               </Card>
 
-              <Card className="border-beige-300 bg-white shadow-sm">
+              <Card className="border-beige-300 bg-white shadow-xs">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
@@ -415,7 +415,7 @@ export default function CounselorReports() {
                 </CardContent>
               </Card>
 
-              <Card className="border-beige-300 bg-white shadow-sm">
+              <Card className="border-beige-300 bg-white shadow-xs">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
