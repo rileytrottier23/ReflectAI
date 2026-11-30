@@ -190,7 +190,7 @@ export default function JournalEntryForm({ selectedDate }: JournalEntryFormProps
 
   if (isLoading) {
     return (
-      <Card className="border-beige-300 bg-white shadow-sm">
+      <Card className="border-beige-300 bg-white shadow-xs">
         <CardContent className="pt-6">
           <div className="animate-pulse space-y-4">
             <div className="h-4 bg-beige-200 rounded w-1/4"></div>
@@ -203,7 +203,7 @@ export default function JournalEntryForm({ selectedDate }: JournalEntryFormProps
   }
 
   return (
-    <Card className="border-beige-300 bg-white shadow-sm">
+    <Card className="border-beige-300 bg-white shadow-xs">
       <CardHeader>
         <div className="flex items-center justify-between">
           <div>
@@ -253,7 +253,7 @@ export default function JournalEntryForm({ selectedDate }: JournalEntryFormProps
               How are you feeling today?
             </Label>
             <div className="space-y-3">
-              <div className="flex items-center justify-between text-xs text-gray-600 mb-2">
+              <div className="flex items-center justify-between text-xs text-gray-600 mb-3">
                 <span>Not great</span>
                 <span className="font-medium text-sage-800">{happinessValue[0]}/10</span>
                 <span>Excellent</span>

@@ -40,9 +40,9 @@ function AuthShowcase() {
   return (
     <aside className="relative hidden overflow-hidden bg-[#1f3326] text-[#e4ecdf] lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-[#4a6741]/50 blur-3xl" />
-        <div className="absolute -bottom-40 -left-24 h-[26rem] w-[26rem] rounded-full bg-[#c2703d]/25 blur-3xl" />
-        <div className="absolute inset-0 opacity-[0.07] [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:22px_22px]" />
+        <div className="absolute -right-32 -top-32 h-112 w-md rounded-full bg-[#4a6741]/50 blur-3xl" />
+        <div className="absolute -bottom-40 -left-24 h-104 w-104 rounded-full bg-[#c2703d]/25 blur-3xl" />
+        <div className="absolute inset-0 opacity-[0.07] bg-[radial-gradient(#fff_1px,transparent_1px)] bg-size-[22px_22px]" />
       </div>
 
       <div className="relative">
@@ -75,7 +75,7 @@ function AuthShowcase() {
             </blockquote>
           </figure>
 
-          <div className="relative -mt-4 ml-8 rotate-[1deg] rounded-2xl border border-white/10 bg-[#2b4432]/95 p-5 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.6)] backdrop-blur">
+          <div className="relative -mt-4 ml-8 rotate-1 rounded-2xl border border-white/10 bg-[#2b4432]/95 p-5 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.6)] backdrop-blur-sm">
             <div className="flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[#e9a77a]">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               Reflection
@@ -102,7 +102,7 @@ function AuthShowcase() {
 
 export function AuthShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="grid min-h-[100dvh] bg-[#fbf8f1] font-sans lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+    <div className="grid min-h-dvh bg-[#fbf8f1] font-sans lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
       <AuthShowcase />
 
       <main className="relative flex flex-col px-4 py-8 sm:px-8 lg:px-12">
