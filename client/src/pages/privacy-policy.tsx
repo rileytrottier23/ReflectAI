@@ -11,7 +11,8 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mb-8">
       <h2 className="text-xl font-semibold text-black mb-4">{title}</h2>
-      <div className="space-y-4 text-gray-700">{children}</div>
+      {/* v3-style sibling spacing: in Tailwind 4, space-y-4 loses to the prose margins */}
+      <div className="[&>:not([hidden])~:not([hidden])]:mt-4 [&>:not([hidden])~:not([hidden])]:mb-0 text-gray-700">{children}</div>
     </section>
   );
 }
@@ -45,7 +46,7 @@ export default function PrivacyPolicy() {
           </Link>
         </div>
 
-        <Card className="border-beige-300 bg-white shadow-sm">
+        <Card className="border-beige-300 bg-white shadow-xs">
           <CardHeader>
             <CardTitle className="text-3xl font-display font-bold text-black text-center">
               Privacy Policy
