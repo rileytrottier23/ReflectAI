@@ -176,7 +176,7 @@ components:
 
 # ReflectAI: design system
 
-Values come from `client/src/index.css` (CSS variables), `tailwind.config.ts` and the shadcn/ui components in `client/src/components/ui/`. If this file and the code disagree, the code wins: fix this file in the same change, and list the mismatch in your reply.
+Values come from `client/src/index.css` (CSS variables and the Tailwind 4 `@theme` block) and the shadcn/ui components in `client/src/components/ui/`. If this file and the code disagree, the code wins: fix this file in the same change, and list the mismatch in your reply.
 
 ## Overview
 
@@ -201,7 +201,7 @@ Two core colours (sage and cool grey) and black text. Leather brown is a held-ba
 - **Leather (#A57850, `leather-500` / `--primary`):** shadcn's `--primary` and focus ring, and the mood-slider thumb. Keep it for those. Don't introduce it elsewhere without a reason, since the app's visible brand is sage.
 - **Red (#DC2626):** errors and destructive actions only.
 
-The `sage`, `beige` and `leather` scales are registered in `tailwind.config.ts`, so `bg-`, `text-`, `border-`, `ring-` and `hover:` classes all work for them. Before Nov 2026 only plain `bg-` classes worked, so older code may still carry classes that used to do nothing.
+The `sage`, `beige` and `leather` scales are registered in the `@theme` block of `index.css`, so `bg-`, `text-`, `border-`, `ring-` and `hover:` classes all work for them. Before Nov 2026 only plain `bg-` classes worked, so older code may still carry classes that used to do nothing.
 
 ## Typography
 
@@ -222,7 +222,7 @@ The header is 80px tall and full-width deep sage. On desktop it holds the sprout
 
 ## Elevation & Depth
 
-Mostly flat with one soft lift. Cards are white on the grey page with a 1px light-grey border and `shadow-sm`; the colour step between page and card does most of the work. Only floating things (dropdowns, popovers, dialogs) get `shadow-lg`. Don't use larger shadows, glows or glass.
+Mostly flat with one soft lift. Cards are white on the grey page with a 1px light-grey border and `shadow-xs` (Tailwind 3's `shadow-sm`; Tailwind 4 renamed it); the colour step between page and card does most of the work. Only floating things (dropdowns, popovers, dialogs) get `shadow-lg`. Don't use larger shadows, glows or glass.
 
 ## Shapes
 
@@ -235,7 +235,7 @@ All UI comes from shadcn/ui ("new-york" style) in `components/ui/`. Restyle with
 - **Primary button:** deep sage fill (darker `sage-900` #314026 on hover), white text, 40px tall, Lora 14px medium. One per screen: "Save entry", "Generate report", "Start journaling".
 - **Button on the header:** white fill with deep sage text (the "Register" pattern on the landing page).
 - **Secondary button:** white with a light-grey border and black text.
-- **Card:** white, 12px radius, light-grey border, `shadow-sm`, 24px padding, Playfair title.
+- **Card:** white, 12px radius, light-grey border, `shadow-xs`, 24px padding, Playfair title.
 - **Entry form:** a textarea with spell check, a 1 to 10 mood slider whose value shows as deep sage text, and one primary save button.
 - **Report status:** plain sentences ("Report can be generated") in deep sage; errors say what failed and what to do next.
 - **Icons:** Lucide at 16 to 32px. Accent icons sage, others inherit text colour. The sprout is the brand mark; don't add sparkles or other "AI" glyphs.
@@ -249,6 +249,7 @@ All UI comes from shadcn/ui ("new-york" style) in `components/ui/`. Restyle with
 - Don't put small white text on `sage-600` or `sage-700`; it fails contrast.
 - Don't add new hues, gradient backgrounds or the stock blue/indigo palette.
 - Don't use Inter, emoji, all-caps labels or "AI-powered" badges.
+- Don't give a child of a `space-y-*` parent its own `mt-`/`mb-` class, and don't put inline elements there. In Tailwind 4 the child's margin replaces the gap instead of adding to it (and inline elements ignore it). Use `gap` on a flex column, or set the margin you want on the child alone.
 - Don't show anyone's journal text in mockups, screenshots or seed data; use clearly fake placeholder text.
 
 ## Known gaps
