@@ -240,7 +240,7 @@ export default function SpellCheckTextarea({
     <div className="relative">
       {/* Highlighted overlay */}
       <div
-        className="absolute inset-0 pointer-events-none whitespace-pre-wrap break-words overflow-hidden"
+        className="absolute inset-0 pointer-events-none whitespace-pre-wrap wrap-break-word overflow-hidden"
         style={{
           font: 'inherit',
           padding: '8px 12px',
