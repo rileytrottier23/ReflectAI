@@ -122,7 +122,7 @@ export default function Security() {
       <main className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <h2 className="font-display text-2xl font-semibold text-gray-900 mb-6">Security</h2>
 
-        <Card className="border-beige-300 bg-white shadow-sm">
+        <Card className="border-beige-300 bg-white shadow-xs">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg">
               {enabled ? (
@@ -183,7 +183,7 @@ export default function Security() {
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
                     placeholder="123456"
-                    className="max-w-[12rem]"
+                    className="max-w-48"
                   />
                   <ErrorText message={error} />
                   <Button type="submit" disabled={pending} className="bg-sage-800 hover:bg-sage-900 text-white">

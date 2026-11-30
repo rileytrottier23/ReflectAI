@@ -17,7 +17,7 @@ export default function Landing() {
   return (
     <div className="min-h-screen bg-beige-200">
       {/* Navigation Header */}
-      <header className="bg-sage-800 shadow-sm">
+      <header className="bg-sage-800 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
             <div className="flex items-center">
@@ -64,9 +64,9 @@ export default function Landing() {
 
           {/* Feature Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <Card className="border-beige-300 bg-white shadow-sm">
+            <Card className="border-beige-300 bg-white shadow-xs">
               <CardHeader className="pb-3">
-                <BookOpen className="text-sage-600 h-8 w-8 mb-2" />
+                <BookOpen className="text-sage-600 h-8 w-8 mb-3.5" />
                 <CardTitle className="text-lg font-display text-black">Daily Journaling</CardTitle>
               </CardHeader>
               <CardContent>
@@ -76,9 +76,9 @@ export default function Landing() {
               </CardContent>
             </Card>
 
-            <Card className="border-beige-300 bg-white shadow-sm">
+            <Card className="border-beige-300 bg-white shadow-xs">
               <CardHeader className="pb-3">
-                <TrendingUp className="text-sage-600 h-8 w-8 mb-2" />
+                <TrendingUp className="text-sage-600 h-8 w-8 mb-3.5" />
                 <CardTitle className="text-lg font-display text-black">Track Progress</CardTitle>
               </CardHeader>
               <CardContent>
@@ -88,9 +88,9 @@ export default function Landing() {
               </CardContent>
             </Card>
 
-            <Card className="border-beige-300 bg-white shadow-sm">
+            <Card className="border-beige-300 bg-white shadow-xs">
               <CardHeader className="pb-3">
-                <Star className="text-sage-600 h-8 w-8 mb-2" />
+                <Star className="text-sage-600 h-8 w-8 mb-3.5" />
                 <CardTitle className="text-lg font-display text-black">AI Insights</CardTitle>
               </CardHeader>
               <CardContent>
@@ -100,9 +100,9 @@ export default function Landing() {
               </CardContent>
             </Card>
 
-            <Card className="border-beige-300 bg-white shadow-sm">
+            <Card className="border-beige-300 bg-white shadow-xs">
               <CardHeader className="pb-3">
-                <Sprout className="text-sage-600 h-8 w-8 mb-2" />
+                <Sprout className="text-sage-600 h-8 w-8 mb-3.5" />
                 <CardTitle className="text-lg font-display text-black">Personal Growth</CardTitle>
               </CardHeader>
               <CardContent>
