@@ -18,6 +18,7 @@ Live at https://reflectai.net. Hosted on Railway.
 | Happiness score | 1–10 on every entry |
 | Monthly + yearly reports | Claude finds patterns, cites entries, suggests next steps; reports are saved |
 | Accounts | Email/password with verification, optional Google sign-in (Better Auth) |
+| Installable web app | Can be added to a phone or desktop home screen (manifest + service worker). The service worker caches only build files and icons, never API responses or journal data; offline it shows a static page |
 | Claude connection (MCP) | Any signed-in user with a verified email can connect Claude to their own journal via OAuth; each token reads only that user's entries. Read-only unless `MCP_ALLOW_WRITES` is on. Search returns short excerpts (several keywords, optional date range, average mood of the matches); full text only through `get_entry` |
 
 ## Must stay true
@@ -28,7 +29,7 @@ Live at https://reflectai.net. Hosted on Railway.
 - Database stays private (no public connection); backups run inside Railway.
 
 ## Not building (v1) *(draft)*
-- Mobile apps (web only)
+- Native mobile apps or app store listings (the web app is installable instead)
 - Social or sharing features
 - Multiple entries per day
 - Therapy or crisis support; reports are reflection, not clinical advice

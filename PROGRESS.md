@@ -2,6 +2,11 @@
 
 Newest first. Each Claude session that changes something adds one entry here; keep the newest 10. See `CLAUDE.md` § Session handover.
 
+## 2026-11-30 (Installable web app)
+- Changed: ReflectAI can be installed to a phone or desktop home screen (PR link in the PR description; branch `feat/installable-web-app`). Added `manifest.webmanifest`, sprout app icons, iOS home-screen tags, a service worker (`client/public/sw.js`) and an offline page. The service worker caches only hashed build files and icons; `/api`, `/mcp`, `/oauth` and `/.well-known` always go to the network. Tests in `server/service-worker.test.ts`.
+- Next: in-app account deletion (needed before any app store listing). Daily reminder notifications would need web push and a new server piece; not started.
+- Open: not tested on a real iPhone or Android phone. Checked in headless Chromium only (no installability errors, offline page shows).
+
 ## 2026-11-29 (Tailwind 4)
 - Changed: moved to Tailwind CSS 4 in [#61](https://github.com/rileytrottier23/ReflectAI/pull/61). Theme tokens now live in the `@theme` block of `client/src/index.css` (no `tailwind.config.ts`); the Vite plugin replaces the PostCSS one. A few spacing fixes keep pages matching v3 (before/after screenshots of 10 pages at desktop and mobile width: identical except tiny shade shifts in v4's default red and blue).
 - Next: 20 unused shadcn components in `components/ui/` still use v3 class names; update them if one is ever used.
