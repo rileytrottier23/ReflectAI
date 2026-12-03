@@ -2,6 +2,11 @@
 
 Newest first. Each Claude session that changes something adds one entry here; keep the newest 10. See `CLAUDE.md` § Session handover.
 
+## 2026-12-03 (Security scan fixes)
+- Changed: Claude connector sign-in codes are now capped (10 pending per user, 1,000 total) and expired ones are cleared each time a new one is made, so scripted Allow clicks can't fill memory; the PKCE challenge must be a 43-character S256 value. Logic and tests in `server/oauth-codes.ts`. Failed-email log lines no longer include the recipient's address. Dependabot waits 7 days after a release before opening version-update PRs (security updates not delayed).
+- Next: nothing queued from this change.
+- Open: the connector form test needs Postgres, so it ran only in CI, not locally.
+
 ## 2026-12-02 (Sentry error monitoring)
 - Changed: server errors (5xx, uncaught exceptions) are sent to Sentry when `SENTRY_DSN` is set; without it nothing changes. `server/sentry.ts` turns off all data collection and rebuilds each event from an allowlist (error type, stack frame locations, request method and path), dropping error messages because they can quote user input. Tests in `server/sentry.test.ts`. SPEC "Must stay true" updated.
 - Next: set `SENTRY_DSN` on Railway after merge and trigger a test error to confirm one arrives. Browser monitoring was deliberately left out.
