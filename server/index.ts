@@ -8,6 +8,9 @@ import { assertEncryptionKey } from "./field-crypto";
 import { encryptExistingRows } from "./encrypt-backfill";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
+import { initSentry, captureServerError } from "./sentry";
+
+initSentry();
 
 const app = express();
 
@@ -92,6 +95,7 @@ app.use((req, res, next) => {
     const status = err.status || err.statusCode || 500;
     if (status >= 500) {
       console.error(err);
+      captureServerError(err);
     }
     if (res.headersSent) return;
     const message = status < 500 && err.expose !== false && err.message
