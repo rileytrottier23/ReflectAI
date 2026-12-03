@@ -12,16 +12,11 @@ import {
 } from "./mcp-tokens";
 import { storage } from "./storage";
 import { findOrCreateLocalUser } from "./middlewares/requireAuth";
+import { AUTH_CODE_TTL_MS, isValidCodeChallenge, storeAuthCode, type AuthCode } from "./oauth-codes";
 
 // Short-lived authorization codes (5 min TTL, in memory; a restart only
-// means the user clicks Allow again)
-const authCodes = new Map<string, {
-  userId: string;
-  expiresAt: number;
-  codeChallenge: string;
-  redirectUri: string;
-  resource?: string;
-}>();
+// means the user clicks Allow again). Capped in oauth-codes.ts.
+const authCodes = new Map<string, AuthCode>();
 
 // Only Claude's OAuth callbacks may receive authorization codes. Loopback
 // addresses are allowed for local clients such as Claude Code. Extra exact
@@ -309,7 +304,7 @@ export function createOAuthRouter(): Router {
     if (!clientIdMatches(client_id)) {
       return res.status(400).send("Unknown client_id");
     }
-    if (!code_challenge || code_challenge_method !== "S256") {
+    if (!isValidCodeChallenge(code_challenge) || code_challenge_method !== "S256") {
       return res.status(400).send("PKCE with S256 is required");
     }
     if (!resourceMatches(req, resource)) {
@@ -362,7 +357,7 @@ export function createOAuthRouter(): Router {
       return res.redirect(redirectUrl.toString());
     }
 
-    if (!code_challenge || code_challenge_method !== "S256") {
+    if (!isValidCodeChallenge(code_challenge) || code_challenge_method !== "S256") {
       redirectUrl.searchParams.set("error", "invalid_request");
       if (state) redirectUrl.searchParams.set("state", state);
       return res.redirect(redirectUrl.toString());
@@ -373,13 +368,19 @@ export function createOAuthRouter(): Router {
     if (user.status === "unverified") return res.status(403).send(unverifiedHtml());
 
     const code = crypto.randomBytes(32).toString("hex");
-    authCodes.set(code, {
+    const stored = storeAuthCode(authCodes, code, {
       userId: user.userId,
-      expiresAt: Date.now() + 5 * 60 * 1000,
+      expiresAt: Date.now() + AUTH_CODE_TTL_MS,
       codeChallenge: code_challenge,
       redirectUri: redirect_uri,
       resource: typeof resource === "string" && resource ? resource : undefined,
     });
+    if (stored !== "stored") {
+      return res.status(429).send(messageHtml(
+        "Too many attempts",
+        "<p>Too many connection attempts right now. Wait a few minutes, then try connecting Claude again.</p>"
+      ));
+    }
 
     redirectUrl.searchParams.set("code", code);
     if (state) redirectUrl.searchParams.set("state", state);
