@@ -2,6 +2,11 @@
 
 Newest first. Each Claude session that changes something adds one entry here; keep the newest 10. See `CLAUDE.md` § Session handover.
 
+## 2026-12-02 (Sentry error monitoring)
+- Changed: server errors (5xx, uncaught exceptions) are sent to Sentry when `SENTRY_DSN` is set; without it nothing changes. `server/sentry.ts` turns off all data collection and rebuilds each event from an allowlist (error type, stack frame locations, request method and path), dropping error messages because they can quote user input. Tests in `server/sentry.test.ts`. SPEC "Must stay true" updated.
+- Next: set `SENTRY_DSN` on Railway after merge and trigger a test error to confirm one arrives. Browser monitoring was deliberately left out.
+- Open: no live event sent yet; auto-instrumentation of Express may not attach because `initSentry()` runs after imports (capture goes through the error handler, so errors are still reported).
+
 ## 2026-11-30 (Installable web app)
 - Changed: ReflectAI can be installed to a phone or desktop home screen (PR link in the PR description; branch `feat/installable-web-app`). Added `manifest.webmanifest`, sprout app icons, iOS home-screen tags, a service worker (`client/public/sw.js`) and an offline page. The service worker caches only hashed build files and icons; `/api`, `/mcp`, `/oauth` and `/.well-known` always go to the network. Tests in `server/service-worker.test.ts`.
 - Next: in-app account deletion (needed before any app store listing). Daily reminder notifications would need web push and a new server piece; not started.
