@@ -35,7 +35,8 @@ export async function sendEmail({
   });
 
   if (!res.ok) {
-    console.error(`[email] Resend rejected "${subject}" to ${to}: ${res.status} ${await res.text()}`);
+    // No recipient address or response body: both can carry the user's email.
+    console.error(`[email] Resend rejected "${subject}": ${res.status}`);
     throw new Error("Failed to send email");
   }
 }

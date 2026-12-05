@@ -27,6 +27,7 @@ Live at https://reflectai.net. Hosted on Railway.
 - Journal text sent to the model is treated as untrusted input (delimiters, ignore embedded instructions, structured JSON output).
 - Report generation stays rate-limited to control AI spend.
 - Database stays private (no public connection); backups run inside Railway.
+- Server errors may be sent to Sentry, but error reports never include journal text, request bodies or user details (`server/sentry.ts`).
 
 ## Not building (v1) *(draft)*
 - Native mobile apps or app store listings (the web app is installable instead)
