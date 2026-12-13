@@ -28,6 +28,7 @@ Live at https://reflectai.net. Hosted on Railway.
 - Report generation stays rate-limited to control AI spend.
 - Database stays private (no public connection); backups run inside Railway.
 - Server errors may be sent to Sentry, but error reports never include journal text, request bodies or user details (`server/sentry.ts`).
+- Rate limits key on the visitor's IP: CF-Connecting-IP only when X-Real-IP is a Cloudflare address, because the Railway origin can be reached without Cloudflare (`server/client-ip.ts`).
 
 ## Not building (v1) *(draft)*
 - Native mobile apps or app store listings (the web app is installable instead)

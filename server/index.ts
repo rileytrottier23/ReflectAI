@@ -9,6 +9,7 @@ import { encryptExistingRows } from "./encrypt-backfill";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 import { initSentry, captureServerError } from "./sentry";
+import { setClientIpHeader } from "./client-ip";
 
 initSentry();
 
@@ -18,6 +19,12 @@ const app = express();
 // trusting the proxy, req.protocol always reports "http" here, which leaked
 // into the OAuth discovery doc and WWW-Authenticate header as http:// URLs.
 app.set("trust proxy", 1);
+
+// Resolve the visitor's IP once, before anything rate-limits on it.
+app.use((req, _res, next) => {
+  setClientIpHeader(req);
+  next();
+});
 
 // The Content Security Policy only applies in production: Vite's dev server
 // injects inline scripts and a websocket that a strict policy would block.
