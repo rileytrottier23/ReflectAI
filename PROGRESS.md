@@ -2,6 +2,11 @@
 
 Newest first. Each Claude session that changes something adds one entry here; keep the newest 10. See `CLAUDE.md` § Session handover.
 
+## 2026-12-13 (Real visitor IP for rate limits)
+- Changed: sign-in and page rate limits now use the visitor's IP from CF-Connecting-IP instead of the Cloudflare edge address in X-Real-IP, so visitors behind the same Cloudflare edge no longer share a bucket. CF-Connecting-IP is trusted only when X-Real-IP is in Cloudflare's published ranges; otherwise X-Real-IP is used. Logic and tests in `server/client-ip.ts`.
+- Next: the Cloudflare range list is hardcoded; refresh it from cloudflare.com/ips if Cloudflare adds a range.
+- Open: not tested against live Railway/Cloudflare traffic; confirm after deploy that sign-in rate limits behave (Better Auth logs a warning if it can't find an IP).
+
 ## 2026-12-03 (Security scan fixes)
 - Changed: Claude connector sign-in codes are now capped (10 pending per user, 1,000 total) and expired ones are cleared each time a new one is made, so scripted Allow clicks can't fill memory; the PKCE challenge must be a 43-character S256 value. Logic and tests in `server/oauth-codes.ts`. Failed-email log lines no longer include the recipient's address. Dependabot waits 7 days after a release before opening version-update PRs (security updates not delayed).
 - Next: nothing queued from this change.

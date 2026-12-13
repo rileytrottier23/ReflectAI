@@ -6,18 +6,19 @@ import { type Server } from "http";
 import viteConfig from "../vite.config";
 import { nanoid } from "nanoid";
 import rateLimit, { ipKeyGenerator } from "express-rate-limit";
+import { CLIENT_IP_HEADER } from "./client-ip";
 
 const viteLogger = createLogger();
 
 
 // The SPA fallback reads index.html from disk on every page load. A generous
 // per-visitor cap (well above any real browsing) stops it being used to
-// hammer the file system. Railway puts the client address in X-Real-IP, the
-// same header Better Auth uses (see auth.ts).
+// hammer the file system. Keyed on the same visitor IP Better Auth uses
+// (see client-ip.ts).
 const pageLimiter = rateLimit({
   windowMs: 60 * 1000,
   limit: 600,
-  keyGenerator: (req) => ipKeyGenerator(String(req.headers["x-real-ip"] || req.ip || "")),
+  keyGenerator: (req) => ipKeyGenerator(String(req.headers[CLIENT_IP_HEADER] || req.ip || "")),
   standardHeaders: true,
   legacyHeaders: false,
 });
