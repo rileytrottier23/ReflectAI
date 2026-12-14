@@ -6,6 +6,7 @@ import { sql } from "drizzle-orm";
 import { db } from "./db";
 import { authUser, authSession, authAccount, authVerification, authTwoFactor } from "@shared/schema";
 import { sendEmail } from "./email";
+import { CLIENT_IP_HEADER } from "./client-ip";
 
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
@@ -83,10 +84,10 @@ export const auth = betterAuth({
   },
   advanced: {
     ipAddress: {
-      // Railway's edge sets X-Real-IP to the connecting client's address.
-      // X-Forwarded-For can carry client-supplied hops, so Better Auth won't
-      // trust it, and every visitor ended up in one shared rate-limit bucket.
-      ipAddressHeaders: ["x-real-ip"],
+      // Filled by setClientIpHeader in index.ts (see client-ip.ts), which picks
+      // the visitor's address behind Cloudflare and Railway. X-Forwarded-For
+      // can carry client-supplied hops, so it isn't used.
+      ipAddressHeaders: [CLIENT_IP_HEADER],
     },
   },
   account: {
