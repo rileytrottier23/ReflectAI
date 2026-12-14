@@ -11,13 +11,25 @@ import { sql } from "drizzle-orm";
 export const USAGE_LOG_INTERVAL_MS = 24 * 60 * 60 * 1000;
 export const USAGE_FIRST_LOG_DELAY_MS = 60 * 1000;
 
-// Sign-ups are rows in the app's users table (one per person who reached the
-// app). Weekly active users saved or edited at least one entry in 7 days.
+// Sign-ups count every account, verified or not: each distinct email in
+// Better Auth's auth_user (every sign-up) or the app's users table (older
+// accounts from before Better Auth). An account is new this week if its
+// email was first seen in the last 7 days. Weekly active users saved or
+// edited at least one entry in 7 days.
 export const usageCountsQuery = sql`
+  WITH accounts AS (
+    SELECT lower(email) AS email, min(created_at) AS first_seen
+    FROM (
+      SELECT email, created_at FROM auth_user
+      UNION ALL
+      SELECT email, created_at FROM users
+    ) AS all_accounts
+    GROUP BY lower(email)
+  )
   SELECT
-    (SELECT count(*) FROM users) AS signups_total,
-    (SELECT count(*) FROM users
-       WHERE created_at >= now() - interval '7 days') AS signups_7d,
+    (SELECT count(*) FROM accounts) AS signups_total,
+    (SELECT count(*) FROM accounts
+       WHERE first_seen >= now() - interval '7 days') AS signups_7d,
     (SELECT count(DISTINCT user_id) FROM journal_entries
        WHERE coalesce(updated_at, created_at) >= now() - interval '7 days') AS wau_7d
 `;

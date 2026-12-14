@@ -3,7 +3,7 @@
 Newest first. Each Claude session that changes something adds one entry here; keep the newest 10. See `CLAUDE.md` § Session handover.
 
 ## 2026-12-14 (Daily usage count log line)
-- Changed: the server logs one `[usage] signups_total=N signups_7d=N wau_7d=N` line a minute after each start and then daily (`server/usage-stats.ts`, tests in `server/usage-stats.test.ts`). Totals only; failures log a fixed message, never the error. SPEC "Must stay true" notes it as the one cross-user read.
+- Changed: the server logs one `[usage] signups_total=N signups_7d=N wau_7d=N` line a minute after each start and then daily (`server/usage-stats.ts`, tests in `server/usage-stats.test.ts`). Sign-ups count every account by distinct email across `auth_user` and `users`, verified or not. Totals only; failures log a fixed message, never the error. SPEC "Must stay true" notes it as the one cross-user read.
 - Next: after deploy, the Sunday goal check reads the newest `[usage]` line from the ReflectAI service log (7-day log retention, so the daily line is always there).
 - Open: query checked against a local Postgres copy of the schema, not the live database.
 
