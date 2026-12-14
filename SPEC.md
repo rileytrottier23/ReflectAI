@@ -23,6 +23,7 @@ Live at https://reflectai.net. Hosted on Railway.
 
 ## Must stay true
 - Every read and write is scoped to the signed-in user at the storage layer.
+- The one exception is the daily usage count (`server/usage-stats.ts`): it reads totals only (sign-ups including unverified accounts, sign-ups in 7 days, users who saved an entry in 7 days) and logs one `[usage]` line of numbers, never user IDs, emails or text, because the database has no public connection and the weekly goal check reads the Railway log.
 - Journal entries and saved reports are encrypted at rest.
 - Journal text sent to the model is treated as untrusted input (delimiters, ignore embedded instructions, structured JSON output).
 - Report generation stays rate-limited to control AI spend.

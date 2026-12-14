@@ -10,6 +10,8 @@ import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 import { initSentry, captureServerError } from "./sentry";
 import { setClientIpHeader } from "./client-ip";
+import { db } from "./db";
+import { scheduleUsageLog, usageCountsQuery } from "./usage-stats";
 
 initSentry();
 
@@ -122,6 +124,9 @@ app.use((req, res, next) => {
   }, () => {
     log(`serving on port ${port}`);
   });
+
+  // Daily totals-only "[usage]" log line for the weekly goal check.
+  scheduleUsageLog(async () => (await db.execute(usageCountsQuery)).rows[0]);
 
   // Railway sends SIGTERM on redeploy and sleep. Exiting cleanly (code 0)
   // instead of dying on the signal stops npm from logging
