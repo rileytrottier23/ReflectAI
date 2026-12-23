@@ -6,6 +6,7 @@ Current state only, 30 lines max. Rewrite it when a task finishes; git history k
 - Last change on main: daily usage totals in the server log ([#75](https://github.com/rileytrottier23/ReflectAI/pull/75)). Build, tests and CodeQL run on every PR.
 
 ## Done recently
+- `[usage]` line also logs verified accounts and accounts with at least 1 and 3 entries (`claude/relay-usage-log-totals`, draft PR waiting for review).
 - One `[usage]` log line a day with sign-up and weekly-active totals for the Sunday goal check (#75, `server/usage-stats.ts`).
 - Rate limits use the visitor's real IP behind Cloudflare (#74, `server/client-ip.ts`).
 - Server source maps, so Sentry stack traces show real file names (#72).
