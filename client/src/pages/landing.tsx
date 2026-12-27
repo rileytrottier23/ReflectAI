@@ -9,15 +9,15 @@ const focusOnPaper =
 const steps = [
   {
     title: "Write one entry a day",
-    body: "A few lines or a few pages. Each day on the calendar holds one entry, so there is no feed to keep up with.",
+    body: "A few lines is enough. Each day on the calendar holds one entry, so there is no feed to keep up with.",
   },
   {
     title: "Rate how the day felt",
-    body: "Give each day a happiness score from 1 to 10. Over time, the scores show which weeks were hard and which were good.",
+    body: "Give each day a happiness score from 1 to 10. Your reports read the scores next to what you wrote.",
   },
   {
     title: "Ask for your report",
-    body: "Claude reads the month or year you choose, points to specific entries, and suggests what to try next.",
+    body: "At the end of a month with at least 7 entries, Claude can write a report that points to specific entries and suggests what to try next.",
   },
 ];
 
@@ -39,7 +39,7 @@ const privacyFacts = [
 function SamplePages() {
   return (
     <div className="mx-auto w-full max-w-md lg:mx-0 lg:justify-self-end">
-      <figure className="-rotate-1 rounded-lg bg-paper p-6 text-forest shadow-lg">
+      <figure className="-rotate-1 rounded-lg bg-paper p-6 text-forest shadow-xs">
         <figcaption className="flex items-center justify-between gap-4 text-sm text-sage-800">
           <span>Sample entry, Tuesday</span>
           <span className="whitespace-nowrap rounded-full bg-sage-100 px-3 py-1 font-medium">Happiness 7/10</span>
@@ -49,7 +49,7 @@ function SamplePages() {
           head for once.
         </blockquote>
       </figure>
-      <figure className="relative -mt-3 ml-6 rounded-lg border border-white/10 bg-forest-raised p-5 shadow-lg sm:ml-10">
+      <figure className="relative -mt-3 ml-6 rounded-lg border border-white/10 bg-forest-raised p-5 shadow-xs sm:ml-10">
         <figcaption className="text-sm font-medium text-clay">From a sample monthly report</figcaption>
         <p className="mt-2 leading-relaxed text-sage-100">
           Your three highest scores this month all came on days you walked, including Tuesday by the river. Try planning
