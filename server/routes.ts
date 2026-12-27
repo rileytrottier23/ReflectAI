@@ -11,6 +11,8 @@ import { handleMcpRequest } from "./mcp";
 import { createOAuthRouter, resolveLegacyOwnerId } from "./oauth";
 import { googleEnabled } from "./auth";
 import { getAccessTokenOwner } from "./mcp-tokens";
+import { buildFeedbackEmail, feedbackRecipient, feedbackSchema } from "./feedback";
+import { sendEmail } from "./email";
 
 export async function registerRoutes(app: Express): Promise<Server> {
 
@@ -151,6 +153,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
     message: { message: "You've reached today's report limit. Please try again tomorrow" },
     standardHeaders: true,
     legacyHeaders: false,
+  });
+
+  // Feedback is emailed to the owner. Limited per user so the form can't be
+  // used to flood the inbox.
+  const feedbackLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000,
+    max: 5,
+    keyGenerator: (req: any) => `user:${req.dbUser.id}`,
+    message: { message: "You've sent a lot of feedback recently. Please try again in an hour" },
+    standardHeaders: true,
+    legacyHeaders: false,
+  });
+
+  app.post("/api/feedback", requireAuth, feedbackLimiter, async (req: any, res) => {
+    const parsed = feedbackSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ message: "Please pick a rating from 1 to 10 and keep comments under 1000 characters" });
+    }
+    try {
+      const { subject, text } = buildFeedbackEmail(parsed.data, req.dbUser.email);
+      await sendEmail({ to: feedbackRecipient(), subject, text, replyTo: req.dbUser.email });
+      res.status(204).end();
+    } catch (error) {
+      res.status(500).json({ message: "We couldn't send your feedback right now. Please try again" });
+    }
   });
 
   app.get("/api/counselor/reports/monthly", requireAuth, async (req: any, res) => {

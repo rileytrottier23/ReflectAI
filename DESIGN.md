@@ -218,7 +218,7 @@ Journal text (the entry textarea and any place an entry is shown back) is Lora 1
 
 Pages sit in a centred 1280px container (`max-w-7xl`) with 16 / 24 / 32px side padding at mobile, tablet and desktop. Text-heavy pages (security, privacy, contact) narrow to 672 to 896px. Spacing follows Tailwind's 4px scale; cards pad at 24px and stack with 24px gaps; page sections separate at 48 to 64px.
 
-The header is 80px tall and full-width deep sage. On desktop it holds the sprout mark, wordmark and tabs: Journal, Counselor Reports (a dropdown with Monthly and Annual) and Security. Below 768px the tabs move to a second sage bar of icon-and-label buttons. The current tab is black text on a 20% white wash.
+The header is 80px tall and full-width deep sage. On desktop it holds the sprout mark, wordmark and tabs: Journal, Counselor Reports (a dropdown with Monthly and Annual) and Security, then a Feedback button that opens a dialog (a row of 1 to 10 number chips, deep sage when picked, and an optional 1000-character comment). Below 768px the tabs move to a second sage bar of icon-and-label buttons. The current tab is black text on a 20% white wash.
 
 ## Elevation & Depth
 

@@ -31,6 +31,8 @@ Live at https://reflectai.net. Hosted on Railway.
 - Server errors may be sent to Sentry, but error reports never include journal text, request bodies or user details (`server/sentry.ts`).
 - Rate limits key on the visitor's IP: CF-Connecting-IP only when X-Real-IP is a Cloudflare address, because the Railway origin can be reached without Cloudflare (`server/client-ip.ts`).
 
+- Signed-in users can send feedback (1 to 10 rating, optional comment up to 1000 characters); it is emailed to the address in `FEEDBACK_EMAIL`, not stored, and limited to 5 an hour per user (`server/feedback.ts`).
+
 ## Not building (v1) *(draft)*
 - Native mobile apps or app store listings (the web app is installable instead)
 - Social or sharing features
