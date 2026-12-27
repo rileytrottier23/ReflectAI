@@ -60,22 +60,22 @@ export default function FeedbackDialog({ open, onOpenChange }: FeedbackDialogPro
         >
           <fieldset className="flex flex-col gap-2">
             <legend className="text-sm font-medium mb-2">How much do you enjoy the app? (1 to 10)</legend>
-            <div className="grid grid-cols-10 gap-1" role="radiogroup" aria-label="Rating from 1 to 10">
+            <div className="grid grid-cols-10 gap-1">
               {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  role="radio"
-                  aria-checked={rating === n}
-                  onClick={() => setRating(n)}
-                  className={`h-10 rounded-md border text-sm font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring ${
-                    rating === n
-                      ? "bg-sage-800 border-sage-800 text-white"
-                      : "bg-white border-gray-200 text-gray-900 hover:bg-beige-50"
-                  }`}
-                >
-                  {n}
-                </button>
+                <label key={n} className="relative">
+                  <input
+                    type="radio"
+                    name="feedback-rating"
+                    value={n}
+                    required
+                    checked={rating === n}
+                    onChange={() => setRating(n)}
+                    className="peer sr-only"
+                  />
+                  <span className="flex h-10 cursor-pointer items-center justify-center rounded-md border border-gray-200 bg-white text-sm font-medium text-gray-900 transition-colors hover:bg-beige-50 peer-checked:border-sage-800 peer-checked:bg-sage-800 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-ring">
+                    {n}
+                  </span>
+                </label>
               ))}
             </div>
             <div className="flex justify-between text-xs text-gray-600">
@@ -94,12 +94,13 @@ export default function FeedbackDialog({ open, onOpenChange }: FeedbackDialogPro
               placeholder="What's working, what isn't, what you'd like to see"
               rows={5}
             />
-            <p className="text-xs text-gray-600 text-right" aria-live="polite">
+            <p className="text-xs text-gray-600 text-right">
               {comment.length}/{COMMENT_MAX}
             </p>
           </div>
 
-          <DialogFooter>
+          <DialogFooter className="items-center gap-2">
+            {rating === null && <p className="text-xs text-gray-600">Pick a rating to send</p>}
             <Button
               type="submit"
               disabled={rating === null || sendFeedback.isPending}
