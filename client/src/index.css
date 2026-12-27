@@ -69,6 +69,12 @@
   --color-leather-800: hsl(var(--leather-800));
   --color-leather-900: hsl(var(--leather-900));
 
+  /* Signed-out pages only (homepage; the sign-up page uses the same values). */
+  --color-forest: #1f3326;
+  --color-forest-raised: #2b4432;
+  --color-paper: #fbf8f1;
+  --color-clay: #e9a77a;
+
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));

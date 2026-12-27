@@ -10,7 +10,7 @@ const moods = [
   { label: "Tired", className: "bg-white/10 text-[#e4ecdf]" },
 ];
 
-function BrandMark({ tone }: { tone: "light" | "dark" }) {
+export function BrandMark({ tone }: { tone: "light" | "dark" }) {
   const light = tone === "light";
   return (
     <a
