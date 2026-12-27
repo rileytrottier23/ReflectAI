@@ -6,7 +6,7 @@ import { generateCounselorReport, generateAnnualCounselorReport } from "./ai-ser
 import { getClaudeUserProfileId } from "./claude-user-profile";
 import { insertJournalEntrySchema, updateJournalEntrySchema } from "@shared/schema";
 import { z } from "zod";
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 import { handleMcpRequest } from "./mcp";
 import { createOAuthRouter, resolveLegacyOwnerId } from "./oauth";
 import { googleEnabled } from "./auth";
