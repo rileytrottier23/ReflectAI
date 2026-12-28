@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect } from "react";
-import { Sprout, BookOpen, BarChart3, LogOut, ChevronDown, Calendar, CalendarDays, Shield } from "lucide-react";
+import { Sprout, BookOpen, BarChart3, LogOut, ChevronDown, Calendar, CalendarDays, Shield, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link, useLocation } from "wouter";
 import { useQueryClient } from "@tanstack/react-query";
 import { authClient } from "@/lib/auth-client";
+import FeedbackDialog from "@/components/feedback-dialog";
 
 interface NavigationHeaderProps {
   currentTab: "journal" | "reports" | "security";
@@ -13,6 +14,7 @@ export default function NavigationHeader({ currentTab }: NavigationHeaderProps) 
   const [location, setLocation] = useLocation();
   const queryClient = useQueryClient();
   const [reportsOpen, setReportsOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const handleLogout = async () => {
@@ -113,6 +115,14 @@ export default function NavigationHeader({ currentTab }: NavigationHeaderProps) 
                 </Link>
                 <Button
                   variant="ghost"
+                  onClick={() => setFeedbackOpen(true)}
+                  className="hidden md:inline-flex text-white hover:text-beige-100 transition-colors duration-200 font-medium"
+                >
+                  <MessageSquare className="w-4 h-4 mr-2" />
+                  Feedback
+                </Button>
+                <Button
+                  variant="ghost"
                   onClick={handleLogout}
                   className="text-white hover:text-beige-100 transition-colors duration-200"
                 >
@@ -172,8 +182,18 @@ export default function NavigationHeader({ currentTab }: NavigationHeaderProps) 
               <span className="text-xs">Security</span>
             </Button>
           </Link>
+          <Button
+            variant="ghost"
+            onClick={() => setFeedbackOpen(true)}
+            className="transition-colors duration-200 font-medium flex flex-col items-center text-white hover:text-beige-100"
+          >
+            <MessageSquare className="w-5 h-5 mb-1" />
+            <span className="text-xs">Feedback</span>
+          </Button>
         </div>
       </nav>
+
+      <FeedbackDialog open={feedbackOpen} onOpenChange={setFeedbackOpen} />
     </>
   );
 }
