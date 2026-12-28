@@ -18,6 +18,10 @@ colors:
   on-surface: "#000000"
   on-primary: "#FFFFFF"
   error: "#DC2626"
+  forest: "#1F3326"
+  forest-raised: "#2B4432"
+  paper: "#FBF8F1"
+  clay: "#E9A77A"
 typography:
   display:
     fontFamily: Playfair Display
@@ -169,6 +173,20 @@ components:
   icon-accent:
     textColor: "{colors.primary-hover}"
     size: 32px
+  landing-hero:
+    backgroundColor: "{colors.forest}"
+    textColor: "{colors.surface-sunken}"
+  landing-hero-accent:
+    backgroundColor: "{colors.forest}"
+    textColor: "{colors.clay}"
+  landing-report-card:
+    backgroundColor: "{colors.forest-raised}"
+    textColor: "{colors.primary-soft}"
+    rounded: "{rounded.lg}"
+    padding: 20px
+  landing-page:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.forest}"
   error-text:
     textColor: "{colors.error}"
     typography: "{typography.body-sm}"
@@ -200,6 +218,7 @@ Two core colours (sage and cool grey) and black text. Leather brown is a held-ba
 - **Black (#000000) and grey-600 (#4B5563):** body text and secondary text. Grey-600 passes AA on every surface here (5.7:1 on the page).
 - **Leather (#A57850, `leather-500` / `--primary`):** shadcn's `--primary` and focus ring, and the mood-slider thumb. Keep it for those. Don't introduce it elsewhere without a reason, since the app's visible brand is sage.
 - **Red (#DC2626):** errors and destructive actions only.
+- **Signed-out pages only:** forest (#1F3326 `forest`) behind the homepage hero, raised forest (#2B4432 `forest-raised`) for a card on it, warm paper (#FBF8F1 `paper`) for the rest of the page, and clay (#E9A77A `clay`) for one accent phrase or label on forest. They match the sign-up page, so the homepage and sign-up read as one step. Clay is too pale for text on paper. Don't use these inside the signed-in app.
 
 The `sage`, `beige` and `leather` scales are registered in the `@theme` block of `index.css`, so `bg-`, `text-`, `border-`, `ring-` and `hover:` classes all work for them. Before Nov 2026 only plain `bg-` classes worked, so older code may still carry classes that used to do nothing.
 
@@ -210,7 +229,7 @@ Two serifs, one job each:
 - **Playfair Display** for headings, the wordmark and card titles (`font-display`, and every `h1` to `h6` by default). Weights 600 and 700.
 - **Lora** for everything else, body text, labels and buttons included (set on `body`). Weights 400 and 500.
 
-Inter is loaded in `index.html` and set as Tailwind's `font-sans`, but no screen uses it. Don't start using it. Monospace only appears for setup keys and recovery codes on the security page.
+Inter is loaded in `index.html` and set as Tailwind's `font-sans`, but only the sign-in and sign-up pages use it. Don't use it elsewhere. Monospace only appears for setup keys and recovery codes on the security page.
 
 Journal text (the entry textarea and any place an entry is shown back) is Lora 18px at 1.625, so long entries stay comfortable. Reading widths cap at 672px (`max-w-2xl`). Use sentence case everywhere and no all-caps labels.
 
@@ -218,7 +237,7 @@ Journal text (the entry textarea and any place an entry is shown back) is Lora 1
 
 Pages sit in a centred 1280px container (`max-w-7xl`) with 16 / 24 / 32px side padding at mobile, tablet and desktop. Text-heavy pages (security, privacy, contact) narrow to 672 to 896px. Spacing follows Tailwind's 4px scale; cards pad at 24px and stack with 24px gaps; page sections separate at 48 to 64px.
 
-The header is 80px tall and full-width deep sage. On desktop it holds the sprout mark, wordmark and tabs: Journal, Counselor Reports (a dropdown with Monthly and Annual) and Security. Below 768px the tabs move to a second sage bar of icon-and-label buttons. The current tab is black text on a 20% white wash.
+The header is 80px tall and full-width deep sage. On desktop it holds the sprout mark, wordmark and tabs: Journal, Counselor Reports (a dropdown with Monthly and Annual) and Security. The homepage has its own header, described under Components. Below 768px the tabs move to a second sage bar of icon-and-label buttons. The current tab is black text on a 20% white wash.
 
 ## Elevation & Depth
 
@@ -233,7 +252,8 @@ Gently rounded, which fits a notebook. Cards use 12px (`rounded-lg`), buttons an
 All UI comes from shadcn/ui ("new-york" style) in `components/ui/`. Restyle with Tailwind classes at the call site using the tokens above, and don't fork the components.
 
 - **Primary button:** deep sage fill (darker `sage-900` #314026 on hover), white text, 40px tall, Lora 14px medium. One per screen: "Save entry", "Generate report", "Start journaling".
-- **Button on the header:** white fill with deep sage text (the "Register" pattern on the landing page).
+- **Button on the header:** white fill with deep sage text.
+- **Homepage:** a forest header and hero, then paper. The main action is sign-up ("Start journaling", a white 48px link on forest), repeated once at the end as a deep sage link; "Sign in" stays plain text. The hero shows a made-up entry and report excerpt, both labelled as samples. Headings follow the type scale and body text stays Lora.
 - **Secondary button:** white with a light-grey border and black text.
 - **Card:** white, 12px radius, light-grey border, `shadow-xs`, 24px padding, Playfair title.
 - **Entry form:** a textarea with the browser's own spell check (no custom overlay), a 1 to 10 mood slider whose value shows as deep sage text, and one primary save button.
@@ -260,5 +280,5 @@ The code doesn't follow all of this yet. These are the places it differs, so an 
 | Where | What it does now | What this file says |
 |---|---|---|
 | `pages/contact.tsx` | Blue-to-indigo gradient, glass card, its own dark mode | Grey page, white card, sage |
-| `pages/auth.tsx` | Hard-coded hexes instead of tokens: its own green (#4A6741, close to deep sage), 44px inputs, coloured button shadow | Use the tokens here |
+| `pages/auth.tsx`, `components/auth/auth-shell.tsx` | Hard-coded hexes instead of tokens (its own green #4A6741, close to deep sage), Inter body text, blurred glows, all-caps labels, a sparkles icon, 44px inputs, coloured button shadow | Use the tokens here, Lora, and no glows, caps or sparkles |
 | `index.css` comments | Say "beige" and list hexes that don't match the HSL values | Greys; hexes in this file are computed from the HSL |
