@@ -256,7 +256,7 @@ All UI comes from shadcn/ui ("new-york" style) in `components/ui/`. Restyle with
 - **Homepage:** a forest header and hero, then paper. The main action is sign-up ("Start journaling", a white 48px link on forest), repeated once at the end as a deep sage link; "Sign in" stays plain text. The hero shows a made-up entry and report excerpt, both labelled as samples. Headings follow the type scale and body text stays Lora.
 - **Secondary button:** white with a light-grey border and black text.
 - **Card:** white, 12px radius, light-grey border, `shadow-xs`, 24px padding, Playfair title.
-- **Entry form:** a textarea with spell check, a 1 to 10 mood slider whose value shows as deep sage text, and one primary save button.
+- **Entry form:** a textarea with the browser's own spell check (no custom overlay), a 1 to 10 mood slider whose value shows as deep sage text, and one primary save button.
 - **Report status:** plain sentences ("Report can be generated") in deep sage; errors say what failed and what to do next.
 - **Icons:** Lucide at 16 to 32px. Accent icons sage, others inherit text colour. The sprout is the brand mark; don't add sparkles or other "AI" glyphs.
 - **App icon:** the white sprout on a full-bleed deep sage square (`client/public/icons/icon.svg`), with the mark inside the middle 80% so Android can crop it to a circle. The PNGs next to it are rendered from that SVG; re-render them if it changes. Browser theme colour is deep sage, matching the header.

@@ -7,12 +7,12 @@ Current state only, 30 lines max. Rewrite it when a task finishes; git history k
 
 ## Done recently
 - Homepage refresh to match the sign-up page, before the launch (`claude/relay-homepage-refresh`, draft PR waiting for review).
+- Journal entry box uses the browser's own spell check; the custom overlay drew underlines in the wrong place and flagged correct words like "than" (#84).
 - One `[usage]` log line a day with sign-up and weekly-active totals for the Sunday goal check, plus verified-account and entry totals (#75, #80, `server/usage-stats.ts`).
 - Rate limits use the visitor's real IP behind Cloudflare (#74, `server/client-ip.ts`).
 - Server source maps, so Sentry stack traces show real file names (#72).
 - Connector sign-in codes capped; failed-email logs drop the address (#70).
 - Server-only Sentry error monitoring, no journal text sent (#69).
-- Installable web app with an offline page (#67).
 
 ## Next Steps
 1. After deploy: check the `[usage]` line appears in the ReflectAI service log, and that sign-in rate limits behave.
